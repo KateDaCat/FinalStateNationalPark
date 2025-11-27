@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in · State National Parks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <header class="auth-header">
+        <a class="logo back-link" href="{{ url_for('homepage') }}">
+          <span class="accent-dot"></span>
+          State National Parks
+        </a>
+        <a class="back-link" href="{{ url_for('homepage') }}">← Back to overview</a>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+        <div class="auth-layout">
+            <section class="auth-card">
+              <p class="eyebrow">Secure access</p>
+              <h1>Welcome back</h1>
+
+              <!-- FIXED: Form posts to /signin -->
+            <form action="{{ url_for('signin') }}" method="POST">
+              <label>
+                Username
+                  <input type="text" name="username" placeholder="example.user" required />
+              </label>
+
+              <label>
+                Password
+                <input type="password" name="password" placeholder="••••••••" required />
+              </label>
+
+              <button type="submit" class="btn primary">Sign in</button>
+            </form>
+
+            {% if error %}
+            <p class="muted" style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            <footer>
+              <p class="muted">
+                Need an account?
+              <a href="{{ url_for('signup') }}">Register as a Customer</a>
+              </p>
+            </footer>
+          </section>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile · State National Parks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="profile-page">
+    <header class="site-header">
+      <div class="logo">
+        <span class="accent-dot"></span>
+        State National Parks
+      </div>
+        <nav class="nav-links">
+          <a href="{{ url_for('homepage') }}#access">Home</a>
+          <a href="{{ url_for('homepage') }}#tickets">Tickets</a>
+          <a href="{{ url_for('homepage') }}#my-orders">My Orders</a>
+          <a href="{{ url_for('merchandise') }}">Merchandise</a>
+          
+          <!-- Signed IN -->
+          <a href="{{ url_for('profile') }}"
+            class="nav-avatar nav-auth-link"
+            data-auth-visible="signed-in"
+            aria-label="Profile">
+            <span>{{ fullName[:1].upper() }}{{ username[:1].upper() }}</span>
+          </a>
+        </nav>
+    </header>
+
+    <main class="profile-main">
+        <section class="profile-hero">
+        <div class="profile-avatar-large">
+            {{ fullName[:1].upper() }}{{ username[:1].upper() }}
+        </div>
+          <div class="profile-hero-content">
+            <div>
+              <p class="eyebrow">Signed in</p>
+            <h1>{{ fullName }}</h1>
+            <p class="muted">{{ email }} · {{ username }}</p>
+            </div>
+            <ul>
+              <li><strong>Member Since</strong><span id="member-since"></span></li>
+              <li><strong>Total Orders</strong><span id="total-orders"></span></li>
+
+            </ul>
+          </div>
+          <a href="{{ url_for('logout') }}" class="btn ghost profile-signout">Sign out</a>
+        </section>
+    </main>
+
+    <footer>
+      <p class="muted">© State National Parks</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

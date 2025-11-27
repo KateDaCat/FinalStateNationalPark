@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account · State National Parks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <body class="auth-page">
+    <div class="auth-shell">
+      <header class="auth-header">
+        <a class="logo back-link" href="{{ url_for('homepage') }}">
+          <span class="accent-dot"></span>
+          State National Parks
+        </a>
+        <a class="back-link" href="{{ url_for('signin') }}">Have credentials? Sign in →</a>
+      </header>
+
+        <div class="auth-layout">
+          <section class="auth-card">
+              <h1>Create your profile</h1>
+
+              {% if error %}
+              <div class="form-error" style="color: red; margin-bottom: 15px;">
+                  {{ error }}
+              </div>
+              {% endif %}
+
+              <!-- FIXED: Form posts to /signup -->
+              <form action="{{ url_for('signup') }}" method="POST">
+                <label>
+                  Full name
+                  <input type="text" name="fullName" placeholder="Example Customer" required />
+                </label>
+              <label>
+                Email
+                  <input type="email" name="email" placeholder="example@email.com" required />
+              </label>
+              <label>
+                Username
+                  <input type="text" name="username" placeholder="example.user" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" placeholder="Create a password" required />
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" required />
+                  <span>I agree to the demo privacy notice for storing this profile.</span>
+              </label>
+              <button type="submit" class="btn primary">Register</button>
+            </form>
+            <footer>
+              <p class="muted">
+                Already registered?
+              <a href="{{ url_for('signin') }}">Sign in</a>
+              </p>
+            </footer>
+          </section>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
